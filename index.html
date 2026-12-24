@@ -442,7 +442,22 @@
     }
 
     function renderPeople() {
+      const root = document.getElementById("view-people");
       const roles = Array.from(new Set(DATA.people.map(p => p.tradeRole))).sort();
+      if (!document.getElementById("people-results")) {
+        root.innerHTML =
+          '<div class="row-between" style="margin-bottom:14px;"><div><h1 id="people-heading" style="margin:0;font-size:22px;font-weight:800;">People & Vendors Khata</h1>' +
+          '<div style="font-size:12px;color:var(--text-2);">Total paid to each contractor & material supplier (phone numbers stripped)</div></div>' +
+          '<div id="people-sum" class="pill pill-accent tabular"></div></div>' +
+          '<div class="card" style="margin-bottom:14px;"><div class="grid-2">' +
+            '<input class="input" id="inp-psearch" placeholder="Search vendor or contractor..." value="' + esc(peopleSearch) + '" />' +
+            '<select class="input" id="sel-prole"><option value="">All Trades / Roles</option>' + roles.map(r => '<option value="' + esc(r) + '" ' + (r === peopleRole ? "selected" : "") + '>' + esc(r) + '</option>').join("") + '</select>' +
+          '</div></div>' +
+          '<div id="people-results" class="grid-3"></div>';
+        document.getElementById("inp-psearch").addEventListener("input", (e) => { peopleSearch = e.target.value; renderPeople(); });
+        document.getElementById("sel-prole").addEventListener("change", (e) => { peopleRole = e.target.value; renderPeople(); });
+      }
+
       const q = peopleSearch.trim().toLowerCase();
       const filtered = DATA.people.filter(p => {
         if (peopleRole && p.tradeRole !== peopleRole) return false;
@@ -451,31 +466,24 @@
       });
       const sumFiltered = filtered.reduce((s, p) => s + p.netPaid, 0);
 
-      const cards = filtered.map(p => {
-        const rows = p.history.map(h =>
-          '<tr><td class="tabular">' + esc(h.txnDate) + '</td><td>' + esc(h.category) + (h.itemSummary ? '<div style="font-size:10px;color:var(--text-2);">' + esc(h.itemSummary) + '</div>' : '') + '</td><td>' + esc(h.paymentMode) + '</td><td class="tabular" style="text-align:right;font-weight:700;">' + fmtINR(h.amount) + '</td></tr>'
-        ).join("");
-        return '<div class="card">' +
-          '<div class="row-between"><div><div style="font-weight:700;font-size:15px;">' + esc(p.name) + '</div><div style="font-size:12px;color:var(--text-2);">' + esc(p.tradeRole) + '</div></div>' +
-          '<div style="text-align:right;"><div class="micro">Total Paid</div><div class="tabular" style="font-size:17px;font-weight:800;color:var(--accent);">' + fmtINR(p.netPaid) + '</div></div></div>' +
-          '<div class="row-between" style="margin-top:10px;font-size:11px;color:var(--muted);"><span>' + p.txnCount + ' payments</span><span class="tabular">Last: ' + esc(p.lastPaidDate || "—") + '</span></div>' +
-          '<details style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;"><summary style="font-size:11px;font-weight:700;color:var(--teal);">View ' + p.history.length + ' payment dates ▾</summary>' +
-          '<div style="margin-top:8px;overflow-x:auto;"><table><thead><tr><th>Date</th><th>Category</th><th>Mode</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
-        '</div>';
-      }).join("");
+      const cards = filtered.length === 0
+        ? '<div class="card" style="grid-column:1/-1;text-align:center;color:var(--text-2);padding:28px;">No matching people found.</div>'
+        : filtered.map(p => {
+            const rows = p.history.map(h =>
+              '<tr><td class="tabular">' + esc(h.txnDate) + '</td><td>' + esc(h.category) + (h.itemSummary ? '<div style="font-size:10px;color:var(--text-2);">' + esc(h.itemSummary) + '</div>' : '') + '</td><td>' + esc(h.paymentMode) + '</td><td class="tabular" style="text-align:right;font-weight:700;">' + fmtINR(h.amount) + '</td></tr>'
+            ).join("");
+            return '<div class="card">' +
+              '<div class="row-between"><div><div style="font-weight:700;font-size:15px;">' + esc(p.name) + '</div><div style="font-size:12px;color:var(--text-2);">' + esc(p.tradeRole) + '</div></div>' +
+              '<div style="text-align:right;"><div class="micro">Total Paid</div><div class="tabular" style="font-size:17px;font-weight:800;color:var(--accent);">' + fmtINR(p.netPaid) + '</div></div></div>' +
+              '<div class="row-between" style="margin-top:10px;font-size:11px;color:var(--muted);"><span>' + p.txnCount + ' payments</span><span class="tabular">Last: ' + esc(p.lastPaidDate || "—") + '</span></div>' +
+              '<details style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;"><summary style="font-size:11px;font-weight:700;color:var(--teal);">View ' + p.history.length + ' payment dates ▾</summary>' +
+              '<div style="margin-top:8px;overflow-x:auto;"><table><thead><tr><th>Date</th><th>Category</th><th>Mode</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
+            '</div>';
+          }).join("");
 
-      document.getElementById("view-people").innerHTML =
-        '<div class="row-between" style="margin-bottom:14px;"><div><h1 style="margin:0;font-size:22px;font-weight:800;">People & Vendors Khata (' + filtered.length + ')</h1>' +
-        '<div style="font-size:12px;color:var(--text-2);">Total paid to each contractor & material supplier (phone numbers stripped)</div></div>' +
-        '<div class="pill pill-accent tabular">Showing ' + fmtINR(sumFiltered) + '</div></div>' +
-        '<div class="card" style="margin-bottom:14px;"><div class="grid-2">' +
-          '<input class="input" id="inp-psearch" placeholder="Search vendor or contractor..." value="' + esc(peopleSearch) + '" />' +
-          '<select class="input" id="sel-prole"><option value="">All Trades / Roles</option>' + roles.map(r => '<option value="' + esc(r) + '" ' + (r === peopleRole ? "selected" : "") + '>' + esc(r) + '</option>').join("") + '</select>' +
-        '</div></div>' +
-        '<div class="grid-3">' + cards + '</div>';
-
-      document.getElementById("inp-psearch").addEventListener("input", (e) => { peopleSearch = e.target.value; renderPeople(); });
-      document.getElementById("sel-prole").addEventListener("change", (e) => { peopleRole = e.target.value; renderPeople(); });
+      document.getElementById("people-heading").textContent = "People & Vendors Khata (" + filtered.length + ")";
+      document.getElementById("people-sum").textContent = "Showing " + fmtINR(sumFiltered);
+      document.getElementById("people-results").innerHTML = cards;
     }
 
     function buildRateDetailHtml(item) {
@@ -498,41 +506,50 @@
     }
 
     function renderRates(scrollToSelected) {
+      const root = document.getElementById("view-rates");
+      if (!document.getElementById("rates-results")) {
+        root.innerHTML =
+          '<div class="row-between" style="margin-bottom:14px;"><div><h1 id="rates-heading" style="margin:0;font-size:22px;font-weight:800;">Material Rate Watch (' + DATA.rates.length + ')</h1>' +
+          '<div style="font-size:12px;color:var(--text-2);">Exact unit prices paid across construction dates (strictly grouped by Material + Unit)</div></div></div>' +
+          '<div class="card" style="margin-bottom:14px;"><input class="input" id="inp-rsearch" placeholder="Search Bricks, Cement, TMT Steel, Sand, Pikka..." value="' + esc(rateSearch) + '" /></div>' +
+          '<div id="rates-results"></div>';
+        document.getElementById("inp-rsearch").addEventListener("input", (e) => { rateSearch = e.target.value; renderRates(false); });
+      }
+
       const q = rateSearch.trim().toLowerCase();
       const filtered = DATA.rates.filter(g => !q || g.materialName.toLowerCase().includes(q) || g.unit.toLowerCase().includes(q) || g.brands.some(b => b.toLowerCase().includes(q)));
       const active = filtered.find(g => g.key === selectedRateKey) || filtered[0] || null;
       if (active) selectedRateKey = active.key;
       const detailHtml = buildRateDetailHtml(active);
 
-      const listHtml = filtered.map(g => {
-        const isSel = active && active.key === g.key;
-        const showInline = isSel && mobileRateOpen;
-        const badge = g.direction === "up" && g.deltaPct !== null
-          ? '<span class="pill pill-danger">▲ +' + g.deltaPct + '%</span>'
-          : g.direction === "down" && g.deltaPct !== null
-          ? '<span class="pill pill-teal">▼ ' + g.deltaPct + '%</span>'
-          : '<span style="font-size:10px;color:var(--muted);">Baseline</span>';
-        return '<div class="rate-item-wrap" data-rwrap="' + esc(g.key) + '">' +
-          '<button class="card rate-card ' + (isSel ? "selected" : "") + '" data-rkey="' + esc(g.key) + '">' +
-            '<div class="row-between"><div><div style="font-weight:700;font-size:14px;">' + esc(g.materialName) + '</div>' +
-            '<div style="font-size:11px;color:var(--text-2);">per <strong>' + esc(g.unit) + '</strong> · ' + g.purchaseCount + ' loads (' + g.totalQty.toLocaleString("en-IN") + ')</div></div>' +
-            '<div style="text-align:right;"><div class="tabular" style="font-size:16px;font-weight:800;">' + fmtRate(g.latestRate) + '</div>' + badge + '</div></div>' +
-            '<div class="row-between" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">' +
-            '<span class="tabular">Min ' + fmtRate(g.minRate) + ' · Avg ' + fmtRate(g.avgRate) + ' · Max ' + fmtRate(g.maxRate) + '</span>' +
-            '<span class="tabular">' + esc(g.latestDate) + '</span></div>' +
-            '<div class="rates-mobile-hint">' + (showInline ? "Hide rate graph & log ▴" : "Tap to view rate graph & log ▾") + '</div>' +
-          '</button>' +
-          (showInline ? '<div class="rates-mobile-detail">' + detailHtml + '</div>' : '') +
-        '</div>';
-      }).join("");
+      const listHtml = filtered.length === 0
+        ? '<div class="card" style="text-align:center;color:var(--text-2);padding:24px;">No matching materials found.</div>'
+        : filtered.map(g => {
+            const isSel = active && active.key === g.key;
+            const showInline = isSel && mobileRateOpen;
+            const badge = g.direction === "up" && g.deltaPct !== null
+              ? '<span class="pill pill-danger">▲ +' + g.deltaPct + '%</span>'
+              : g.direction === "down" && g.deltaPct !== null
+              ? '<span class="pill pill-teal">▼ ' + g.deltaPct + '%</span>'
+              : '<span style="font-size:10px;color:var(--muted);">Baseline</span>';
+            return '<div class="rate-item-wrap" data-rwrap="' + esc(g.key) + '">' +
+              '<button class="card rate-card ' + (isSel ? "selected" : "") + '" data-rkey="' + esc(g.key) + '">' +
+                '<div class="row-between"><div><div style="font-weight:700;font-size:14px;">' + esc(g.materialName) + '</div>' +
+                '<div style="font-size:11px;color:var(--text-2);">per <strong>' + esc(g.unit) + '</strong> · ' + g.purchaseCount + ' loads (' + g.totalQty.toLocaleString("en-IN") + ')</div></div>' +
+                '<div style="text-align:right;"><div class="tabular" style="font-size:16px;font-weight:800;">' + fmtRate(g.latestRate) + '</div>' + badge + '</div></div>' +
+                '<div class="row-between" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">' +
+                '<span class="tabular">Min ' + fmtRate(g.minRate) + ' · Avg ' + fmtRate(g.avgRate) + ' · Max ' + fmtRate(g.maxRate) + '</span>' +
+                '<span class="tabular">' + esc(g.latestDate) + '</span></div>' +
+                '<div class="rates-mobile-hint">' + (showInline ? "Hide rate graph & log ▴" : "Tap to view rate graph & log ▾") + '</div>' +
+              '</button>' +
+              (showInline ? '<div class="rates-mobile-detail">' + detailHtml + '</div>' : '') +
+            '</div>';
+          }).join("");
 
-      document.getElementById("view-rates").innerHTML =
-        '<div class="row-between" style="margin-bottom:14px;"><div><h1 style="margin:0;font-size:22px;font-weight:800;">Material Rate Watch (' + DATA.rates.length + ')</h1>' +
-        '<div style="font-size:12px;color:var(--text-2);">Exact unit prices paid across construction dates (strictly grouped by Material + Unit)</div></div></div>' +
-        '<div class="card" style="margin-bottom:14px;"><input class="input" id="inp-rsearch" placeholder="Search Bricks, Cement, TMT Steel, Sand, Pikka..." value="' + esc(rateSearch) + '" /></div>' +
+      document.getElementById("rates-heading").textContent = "Material Rate Watch (" + filtered.length + ")";
+      document.getElementById("rates-results").innerHTML =
         '<div class="rates-layout"><div style="display:flex;flex-direction:column;gap:10px;">' + listHtml + '</div><div class="rates-desktop-detail">' + detailHtml + '</div></div>';
 
-      document.getElementById("inp-rsearch").addEventListener("input", (e) => { rateSearch = e.target.value; renderRates(false); });
       document.querySelectorAll("[data-rkey]").forEach((el) => {
         el.addEventListener("click", () => {
           const clickedKey = el.dataset.rkey;
