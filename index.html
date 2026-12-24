@@ -387,8 +387,8 @@
         '<section class="section-gap">' +
           '<div class="row-between"><div><div style="font-weight:800;font-size:17px;">Stage & Category Breakdown</div><div style="font-size:12px;color:var(--text-2);">Exact rupees spent across construction stages</div></div>' +
             '<div class="controls">' +
-              '<button class="btn ' + (catViewMode === "stages" ? "active" : "") + '" onclick="catViewMode='stages';renderOverview()">By Stage</button>' +
-              '<button class="btn ' + (catViewMode === "highest" ? "active" : "") + '" onclick="catViewMode='highest';renderOverview()">Highest Spend</button>' +
+              '<button class="btn ' + (catViewMode === "stages" ? "active" : "") + '" data-catmode="stages">By Stage</button>' +
+              '<button class="btn ' + (catViewMode === "highest" ? "active" : "") + '" data-catmode="highest">Highest Spend</button>' +
             '</div>' +
           '</div>' +
           catBody +
@@ -397,6 +397,13 @@
           '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">Payment Channels</div>' + modeHtml + '</div>' +
           '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">Funded By</div>' + payerHtml + '</div>' +
         '</section>';
+
+      document.querySelectorAll("[data-catmode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          catViewMode = btn.dataset.catmode;
+          renderOverview();
+        });
+      });
     }
 
     function renderPeople() {
