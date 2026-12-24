@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>My House Construction — Construction Cost, People &amp; Rates</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #090d16;
+      --surface: #111827;
+      --elevated: #172033;
+      --subtle: rgba(255,255,255,0.045);
+      --border: #1f2a3d;
+      --border-strong: #2d3c56;
+      --text: #f8fafc;
+      --text-2: #94a3b8;
+      --muted: #64748b;
+      --accent: #e07a38;
+      --accent-soft: rgba(224,122,56,0.14);
+      --teal: #14b8a6;
+      --teal-soft: rgba(20,184,166,0.14);
+      --danger: #f43f5e;
+      --danger-soft: rgba(244,63,94,0.14);
+      --grid: rgba(148,163,184,0.06);
+      color-scheme: dark;
+    }
+    [data-theme="light"] {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --elevated: #f8fafc;
+      --subtle: rgba(15,23,42,0.045);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #475569;
+      --muted: #64748b;
+      --accent: #c96223;
+      --accent-soft: rgba(201,98,35,0.12);
+      --teal: #0d9488;
+      --teal-soft: rgba(13,148,136,0.12);
+      --danger: #e11d48;
+      --danger-soft: rgba(225,29,72,0.11);
+      --grid: rgba(15,23,42,0.05);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px 64px; }
+    header.topbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px;
+    }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select, input {
+      font-family: inherit;
+    }
+    .btn {
+      background: var(--subtle); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .tabs {
+      display: inline-flex; gap: 4px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px; padding: 4px;
+    }
+    .tab-btn {
+      border: none; background: transparent; color: var(--text-2);
+      padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+    }
+    .card-elev {
+      background: var(--elevated); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+    }
+    .hero {
+      background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 28px 28px;
+      position: relative; overflow: hidden; margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; border-radius: 999px;
+      padding: 3px 10px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .pill-accent { background: var(--accent-soft); color: var(--accent); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+    @media (min-width: 720px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-wide { grid-column: span 2; }
+    .micro { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+    .big-num { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+    .bar-track { height: 7px; border-radius: 999px; background: var(--subtle); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 680px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .rates-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 920px) { .rates-layout { grid-template-columns: 5fr 7fr; } }
+    .input {
+      background: var(--elevated); border: 1px solid var(--border); color: var(--text);
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; width: 100%; outline: none;
+    }
+    .input:focus { border-color: var(--accent); }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .section-gap { margin-top: 22px; }
+    .rate-card { cursor: pointer; text-align: left; width: 100%; transition: border-color 0.15s; }
+    .rate-card.selected { border-color: var(--accent); background: var(--elevated); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 700; font-size: 11px; text-transform: uppercase; }
+    .footer { margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted); }
+    .hidden { display: none !important; }
+    details summary { cursor: pointer; list-style: none; }
+    details summary::-webkit-details-marker { display: none; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-icon">HW</span>
+        <div>
+          <div id="top-title">HomeWallet</div>
+          <div id="top-sub" style="font-size:11px;font-weight:500;color:var(--text-2);"></div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview">Overview</button>
+        <button class="tab-btn" data-tab="people">People</button>
+        <button class="tab-btn" data-tab="rates">Rates</button>
+      </div>
+
+      <div class="controls">
+        <button class="btn tabular" id="btn-currency">₹ Exact</button>
+        <button class="btn" id="btn-theme">Daylight</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="view-overview"></div>
+    <div id="view-people" class="hidden"></div>
+    <div id="view-rates" class="hidden"></div>
+    <div class="footer" id="footer-meta"></div>
+  </main>
+
+  <script id="hw-data" type="application/json">{"generatedAt":"2026-12-24","anonymized":false,"project":{"name":"My House Construction","subtitle":"Independent House","cityDistrict":"Kagitha","state":"Andhra Pradesh","builtUpSqft":null,"totalBudget":4000000,"netSpent":1915889,"remaining":2084111,"pctUsed":48,"costPerSqft":null,"txnCount":84},"stages":["Pre-Build & Approvals","Structure","MEP Services","Finishing","Interiors"],"categories":[{"id":"c8e73633-3fb8-429b-9b31-c408cac283ee","stageGroup":"Pre-Build & Approvals","name":"Land & Registration","accentColor":"#8B5CF6","spent":195000,"txnCount":1,"budget":null,"left":null,"pct":null,"shareOfTotal":10,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"3f235f75-a953-4438-929e-336843757b3f","stageGroup":"Pre-Build & Approvals","name":"Plan, Approvals & Fees","accentColor":"#6366F1","spent":7700,"txnCount":2,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"cf502ab4-c34d-4dc0-9287-36cf4007afbe","stageGroup":"Pre-Build & Approvals","name":"Site Prep & Borewell","accentColor":"#14B8A6","spent":185650,"txnCount":9,"budget":null,"left":null,"pct":null,"shareOfTotal":10,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"67be8fc9-5f14-4c23-a007-283853992087","stageGroup":"Structure","name":"Mason & Labour","accentColor":"#E07A38","spent":339800,"txnCount":14,"budget":null,"left":null,"pct":null,"shareOfTotal":18,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"dde4da5d-d5a4-4741-8bcf-4dfe830b27ff","stageGroup":"Structure","name":"Steel (TMT Bars)","accentColor":"#94A3B8","spent":456650,"txnCount":8,"budget":null,"left":null,"pct":null,"shareOfTotal":24,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"5bb3b649-14ac-4dde-bf84-009700f182a6","stageGroup":"Structure","name":"Cement","accentColor":"#38BDF8","spent":173725,"txnCount":10,"budget":null,"left":null,"pct":null,"shareOfTotal":9,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"893fcb25-db01-4bef-a5e6-f1c5429819dc","stageGroup":"Structure","name":"Sand & Aggregates","accentColor":"#F59E0B","spent":222300,"txnCount":16,"budget":null,"left":null,"pct":null,"shareOfTotal":12,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"0d53d2c9-7a64-48ee-826b-2fd9c1c52bb1","stageGroup":"Structure","name":"Bricks & Blocks","accentColor":"#EF4444","spent":202200,"txnCount":9,"budget":null,"left":null,"pct":null,"shareOfTotal":11,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"8a1f81ef-c521-45e3-b8c3-93b5c1c631d5","stageGroup":"Structure","name":"Centering & Water","accentColor":"#06B6D4","spent":19200,"txnCount":5,"budget":null,"left":null,"pct":null,"shareOfTotal":1,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"0db73958-5a0c-4578-afda-29a9ef5fc8f7","stageGroup":"Structure","name":"Site Petty Cash, Bata & Tools","accentColor":"#F59E0B","spent":86900,"txnCount":16,"budget":null,"left":null,"pct":null,"shareOfTotal":5,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"870cf3ca-455c-40e5-b61c-87f6b7ee578b","stageGroup":"MEP Services","name":"Electrical","accentColor":"#FACC15","spent":13764,"txnCount":4,"budget":null,"left":null,"pct":null,"shareOfTotal":1,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"f41228d7-2df6-42f7-be50-30b24c1b3ac2","stageGroup":"MEP Services","name":"Plumbing & Sanitary","accentColor":"#3B82F6","spent":13000,"txnCount":1,"budget":null,"left":null,"pct":null,"shareOfTotal":1,"isOverBudget":false,"isCompleted":false,"status":"in_progress"},{"id":"aadaf892-6c62-4920-b858-848d4ee8ccd5","stageGroup":"Finishing","name":"Tiles, Granite & Flooring","accentColor":"#A855F7","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"},{"id":"0655b2b3-075b-48ca-8e5e-af6b2b7c5b8f","stageGroup":"Finishing","name":"Doors & Windows","accentColor":"#D97706","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"},{"id":"81a40800-444c-44b6-93d9-c55c98419cde","stageGroup":"Finishing","name":"Paints & Putty","accentColor":"#EC4899","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"},{"id":"eb3722f0-6a34-4080-a39b-12288aea8cb5","stageGroup":"Finishing","name":"Compound Wall, Sump & Gate","accentColor":"#10B981","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"},{"id":"53b76638-0ded-474f-8a97-921d651ba151","stageGroup":"Interiors","name":"Modular Kitchen & Wardrobes","accentColor":"#F97316","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"},{"id":"fdad8eb0-8933-4c0a-9eed-3b6ebdad9e43","stageGroup":"Interiors","name":"False Ceiling & Lights","accentColor":"#8B5CF6","spent":0,"txnCount":0,"budget":null,"left":null,"pct":null,"shareOfTotal":0,"isOverBudget":false,"isCompleted":false,"status":"not_started"}],"monthlySeries":[{"ym":"2026-07","label":"Jul 26","monthly":15600,"cumulative":15600},{"ym":"2026-08","label":"Aug 26","monthly":198850,"cumulative":214450},{"ym":"2026-09","label":"Sept 26","monthly":394155,"cumulative":608605},{"ym":"2026-10","label":"Oct 26","monthly":217320,"cumulative":825925},{"ym":"2026-11","label":"Nov 26","monthly":623964,"cumulative":1449889},{"ym":"2026-12","label":"Dec 26","monthly":466000,"cumulative":1915889}],"modeSeries":[{"name":"UPI","value":1827889},{"name":"Cash","value":88000}],"payerSeries":[{"name":"Self","value":1889889},{"name":"Father","value":26000}],"people":[{"id":"43878b68-ae3c-468a-ba35-6efbab1570b4","name":"Srinivasarao Nunna (Cement & Steel)","tradeRole":"Cement & Hardware","netPaid":637975,"txnCount":12,"lastPaidDate":"2026-12-23","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-23","category":"Steel (TMT Bars)","amount":31000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement, TMT Steel 16mm, TMT Steel 12mm, TMT Steel 8mm C"},{"txnDate":"2026-12-16","category":"Steel (TMT Bars)","amount":171100,"txnType":"expense","paymentMode":"UPI","itemSummary":"TMT Steel 16mm, TMT Steel 8mm, TMT Steel 12mm, TMT Steel 8mm C, Binding / Box Item, Site Petty Cash, Bata & Tools, Site Petty Cash, Bata & Tools, Cement, Site Petty Cash, Bata & Tools"},{"txnDate":"2026-11-26","category":"Cement","amount":4050,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement, TMT Steel 8mm C, Site Petty Cash, Bata & Tools"},{"txnDate":"2026-11-19","category":"Cement","amount":13250,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement"},{"txnDate":"2026-11-13","category":"Cement","amount":47400,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement"},{"txnDate":"2026-11-03","category":"Steel (TMT Bars)","amount":192300,"txnType":"expense","paymentMode":"UPI","itemSummary":"TMT Steel 16mm, TMT Steel 8mm, TMT Steel 12mm, TMT Steel 8mm C, Binding Wire, Binding / Box Item, Steel (TMT Bars), Steel (TMT Bars)"},{"txnDate":"2026-10-21","category":"Steel (TMT Bars)","amount":23400,"txnType":"expense","paymentMode":"UPI","itemSummary":"TMT Steel 16mm, TMT Steel 12mm, TMT Steel 10mm, TMT Steel 8mm C, Cement, Cement, Site Petty Cash, Bata & Tools"},{"txnDate":"2026-10-03","category":"Steel (TMT Bars)","amount":24670,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement, TMT Steel 10mm, TMT Steel 8mm C, nails, Cement"},{"txnDate":"2026-09-09","category":"Steel (TMT Bars)","amount":59830,"txnType":"expense","paymentMode":"UPI","itemSummary":"TMT Steel 16mm, TMT Steel 12mm, TMT Steel 10mm, TMT Steel 8mm C, Binding Wire, Site Petty Cash, Bata & Tools, Site Petty Cash, Bata & Tools"},{"txnDate":"2026-09-07","category":"Cement","amount":4225,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement"},{"txnDate":"2026-08-29","category":"Cement","amount":15750,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement"},{"txnDate":"2026-08-28","category":"Steel (TMT Bars)","amount":51000,"txnType":"expense","paymentMode":"UPI","itemSummary":"TMT Steel Bars"}]},{"id":"40de4f5a-ce66-415b-b458-ce2d787f88bb","name":"Nageswara Rao Yenni (Mestri)","tradeRole":"Mason Contractor","netPaid":332200,"txnCount":11,"lastPaidDate":"2026-12-20","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-20","category":"Mason & Labour","amount":30000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-12-14","category":"Mason & Labour","amount":60000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-11-29","category":"Mason & Labour","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-11-21","category":"Mason & Labour","amount":40000,"txnType":"expense","paymentMode":"Cash","itemSummary":""},{"txnDate":"2026-11-12","category":"Centering & Water","amount":2200,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-11-11","category":"Mason & Labour","amount":40000,"txnType":"expense","paymentMode":"Cash","itemSummary":""},{"txnDate":"2026-11-09","category":"Mason & Labour","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-29","category":"Mason & Labour","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-21","category":"Mason & Labour","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-01","category":"Mason & Labour","amount":30000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-30","category":"Mason & Labour","amount":50000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"7e4e9eaf-9e71-4da8-a90f-c94d0409e386","name":"Kannarao (Sand/Pikka)","tradeRole":"Sand & Aggregates","netPaid":209350,"txnCount":15,"lastPaidDate":"2026-12-22","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-22","category":"Sand & Aggregates","amount":9300,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly), River Sand"},{"txnDate":"2026-12-15","category":"Sand & Aggregates","amount":21500,"txnType":"expense","paymentMode":"UPI","itemSummary":"River Sand, Water Tanker"},{"txnDate":"2026-12-13","category":"Sand & Aggregates","amount":26500,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly)"},{"txnDate":"2026-12-01","category":"Sand & Aggregates","amount":4000,"txnType":"expense","paymentMode":"UPI","itemSummary":"River Sand"},{"txnDate":"2026-11-25","category":"Sand & Aggregates","amount":4000,"txnType":"expense","paymentMode":"UPI","itemSummary":"River Sand"},{"txnDate":"2026-11-18","category":"Sand & Aggregates","amount":9300,"txnType":"expense","paymentMode":"UPI","itemSummary":"River Sand, Pikka (20mm Jelly)"},{"txnDate":"2026-11-12","category":"Centering & Water","amount":1500,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-11-11","category":"Sand & Aggregates","amount":42500,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly), River Sand"},{"txnDate":"2026-10-30","category":"Sand & Aggregates","amount":5300,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly)"},{"txnDate":"2026-10-21","category":"Sand & Aggregates","amount":22200,"txnType":"expense","paymentMode":"UPI","itemSummary":"River Sand, Pikka (20mm Jelly)"},{"txnDate":"2026-10-12","category":"Plumbing & Sanitary","amount":13000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-09","category":"Site Prep & Borewell","amount":11250,"txnType":"expense","paymentMode":"UPI","itemSummary":"Filling Soil (Matti)"},{"txnDate":"2026-09-30","category":"Sand & Aggregates","amount":19000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-29","category":"Sand & Aggregates","amount":10600,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly)"},{"txnDate":"2026-07-04","category":"Site Prep & Borewell","amount":9400,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"cdcd386b-7a9d-4b18-95aa-8f615b33fced","name":"Uday Pochina (for Radha Akka Land)","tradeRole":"Other Vendor","netPaid":195000,"txnCount":1,"lastPaidDate":"2026-09-05","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-05","category":"Land & Registration","amount":195000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"62f47b16-660c-4739-9876-9af754dc6198","name":"Satyanarayana Gundubilli (Daddy)","tradeRole":"Cement & Hardware","netPaid":130200,"txnCount":18,"lastPaidDate":"2026-12-23","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-23","category":"Site Petty Cash, Bata & Tools","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-12-18","category":"Site Petty Cash, Bata & Tools","amount":2000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-12-13","category":"Site Petty Cash, Bata & Tools","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-11-19","category":"Site Petty Cash, Bata & Tools","amount":1000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-19","category":"Sand & Aggregates","amount":1900,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-15","category":"Site Petty Cash, Bata & Tools","amount":2000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-11","category":"Sand & Aggregates","amount":5100,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-04","category":"Electrical","amount":3000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-09-30","category":"Site Petty Cash, Bata & Tools","amount":2500,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-09-27","category":"Cement","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Cement"},{"txnDate":"2026-09-06","category":"Site Prep & Borewell","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-09-02","category":"Site Prep & Borewell","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-28","category":"Site Petty Cash, Bata & Tools","amount":25000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-28","category":"Site Prep & Borewell","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-26","category":"Site Petty Cash, Bata & Tools","amount":10000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-24","category":"Site Petty Cash, Bata & Tools","amount":10000,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-08-15","category":"Plan, Approvals & Fees","amount":6500,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-07-12","category":"Plan, Approvals & Fees","amount":1200,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"25d1b8f8-a8f0-4c03-ac2c-ae213c976d17","name":"Motor, Borewell & EB Board","tradeRole":"Borewell & Earthwork","netPaid":100000,"txnCount":1,"lastPaidDate":"2026-11-11","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-11","category":"Site Prep & Borewell","amount":100000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"d293ab95-46f2-4595-9802-8de62dfc1698","name":"Ch. Chandra Sekhar (Bricks)","tradeRole":"Bricks & Blocks","netPaid":77000,"txnCount":3,"lastPaidDate":"2026-12-23","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-23","category":"Bricks & Blocks","amount":26000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"},{"txnDate":"2026-12-20","category":"Bricks & Blocks","amount":26000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"},{"txnDate":"2026-12-17","category":"Bricks & Blocks","amount":25000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"}]},{"id":"32c85c49-d15e-4886-befb-1d732ff06576","name":"Palaparthi Papa Rao (Bricks)","tradeRole":"Bricks & Blocks","netPaid":56000,"txnCount":3,"lastPaidDate":"2026-12-01","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-01","category":"Bricks & Blocks","amount":8000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"},{"txnDate":"2026-11-23","category":"Bricks & Blocks","amount":24000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"},{"txnDate":"2026-11-18","category":"Bricks & Blocks","amount":24000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"}]},{"id":"3bf7cf31-4f4b-4456-8b4a-ac46eebafb29","name":"Dosapatruni Satyanarayana (Bricks)","tradeRole":"Bricks & Blocks","netPaid":45000,"txnCount":2,"lastPaidDate":"2026-10-05","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-10-05","category":"Bricks & Blocks","amount":22500,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"},{"txnDate":"2026-09-30","category":"Bricks & Blocks","amount":22500,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"}]},{"id":"09f9e077-980a-4581-b75b-10bf8c432b1e","name":"Satyanarayana Gundubilli (Daddy - for Bricks)","tradeRole":"Bricks & Blocks","netPaid":24200,"txnCount":1,"lastPaidDate":"2026-11-07","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-07","category":"Bricks & Blocks","amount":24200,"txnType":"expense","paymentMode":"UPI","itemSummary":"Red Clay Bricks"}]},{"id":"f76fde13-bfd7-4abc-8957-78325cde578c","name":"Satyanarayana Gundubilli (Daddy - Matti/JCB)","tradeRole":"Borewell & Earthwork","netPaid":22500,"txnCount":1,"lastPaidDate":"2026-09-15","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-15","category":"Site Prep & Borewell","amount":22500,"txnType":"expense","paymentMode":"UPI","itemSummary":"Filling Soil (Matti), jcb"}]},{"id":"a5bef992-9b10-4351-aa7b-ac5c18b36822","name":"Satyanarayana Gundubilli (Daddy - Rayi)","tradeRole":"Sand & Aggregates","netPaid":20000,"txnCount":1,"lastPaidDate":"2026-09-08","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-08","category":"Sand & Aggregates","amount":20000,"txnType":"expense","paymentMode":"UPI","itemSummary":"Foundation Stone (Rayi)"}]},{"id":"b96c6f0a-d206-438b-b5a7-f5d35230ef7f","name":"Slab Centering & Equipment","tradeRole":"Centering / Shuttering","netPaid":10000,"txnCount":1,"lastPaidDate":"2026-12-14","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-14","category":"Centering & Water","amount":10000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"2799e3e6-c7e0-4448-afc0-fc89acf48630","name":"Swathi Gundubilli (for Punadhi Gothulu)","tradeRole":"Borewell & Earthwork","netPaid":10000,"txnCount":1,"lastPaidDate":"2026-09-05","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-05","category":"Site Prep & Borewell","amount":10000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"b91c7b47-d395-4edc-b049-345ad5a46e1b","name":"Satyanarayana Gundubilli (Daddy - Labour)","tradeRole":"Mason Contractor","netPaid":8000,"txnCount":2,"lastPaidDate":"2026-10-21","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-10-21","category":"Mason & Labour","amount":1400,"txnType":"expense","paymentMode":"UPI","itemSummary":""},{"txnDate":"2026-10-14","category":"Mason & Labour","amount":6600,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"3d4ba80a-4952-4c12-b64d-d2daf2bf02ef","name":"Site Food & Refreshments","tradeRole":"Other Vendor","netPaid":7000,"txnCount":1,"lastPaidDate":"2026-11-11","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-11","category":"Site Petty Cash, Bata & Tools","amount":7000,"txnType":"expense","paymentMode":"Cash","itemSummary":""}]},{"id":"8f4f7866-a520-4cdf-8253-2c370fb5943e","name":"Ganesh Battula (Electrical)","tradeRole":"Electrical Contractor","netPaid":5164,"txnCount":1,"lastPaidDate":"2026-11-09","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-09","category":"Electrical","amount":5164,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"3d6e1907-0bd2-4e5a-bad7-9bbae59e9eb0","name":"Satyanarayana Gundubilli (Daddy - JCB)","tradeRole":"Borewell & Earthwork","netPaid":5000,"txnCount":1,"lastPaidDate":"2026-10-10","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-10-10","category":"Site Prep & Borewell","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"1015cd39-c0d0-400f-89bc-47bb80036347","name":"Site Prep Labour","tradeRole":"Borewell & Earthwork","netPaid":5000,"txnCount":1,"lastPaidDate":"2026-07-04","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-07-04","category":"Site Prep & Borewell","amount":5000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"286cf3ce-c111-4909-a314-0beb7d4ccc89","name":"Satyanarayana Gundubilli (Daddy - Pikka)","tradeRole":"Sand & Aggregates","netPaid":4600,"txnCount":1,"lastPaidDate":"2026-09-26","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-26","category":"Sand & Aggregates","amount":4600,"txnType":"expense","paymentMode":"UPI","itemSummary":"Pikka (20mm Jelly)"}]},{"id":"cc9a2ef6-c6f5-4628-8b90-ec743a719db5","name":"Satyanarayana Gundubilli (Daddy - Watering)","tradeRole":"Centering / Shuttering","netPaid":4000,"txnCount":1,"lastPaidDate":"2026-09-17","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-09-17","category":"Centering & Water","amount":4000,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"7e4ca079-0130-408a-b8f5-c65bcbce723a","name":"Siva Yadagiri (Slab Pipes)","tradeRole":"Plumbing Contractor","netPaid":3400,"txnCount":1,"lastPaidDate":"2026-12-13","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-13","category":"Electrical","amount":3400,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"e7d73d58-eefc-4b99-b520-2df35958f0a1","name":"Satyanarayana Gundubilli (Daddy - CCTV)","tradeRole":"Electrical Contractor","netPaid":2200,"txnCount":1,"lastPaidDate":"2026-12-11","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-12-11","category":"Electrical","amount":2200,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"bdb5e398-8482-411e-b954-719163698c28","name":"Daily Site Labour","tradeRole":"Mason Contractor","netPaid":1000,"txnCount":1,"lastPaidDate":"2026-11-01","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-01","category":"Mason & Labour","amount":1000,"txnType":"expense","paymentMode":"Cash","itemSummary":""}]},{"id":"518f274f-6b6d-4ca9-9884-69a09207879c","name":"Labour (******3622)","tradeRole":"Mason Contractor","netPaid":800,"txnCount":1,"lastPaidDate":"2026-11-09","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-09","category":"Mason & Labour","amount":800,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]},{"id":"572065cd-3ce3-43da-81b0-dd87c13552b2","name":"Swapna Heritage Point","tradeRole":"Other Vendor","netPaid":300,"txnCount":1,"lastPaidDate":"2026-11-11","agreedQuoteTotal":null,"remainingBalance":null,"history":[{"txnDate":"2026-11-11","category":"Site Petty Cash, Bata & Tools","amount":300,"txnType":"expense","paymentMode":"UPI","itemSummary":""}]}],"rates":[{"key":"red clay bricks::piece","materialName":"Red Clay Bricks","unit":"Piece","latestRate":8.67,"latestDate":"2026-12-23","latestPartyName":"Ch. Chandra Sekhar (Bricks)","previousRate":8.67,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":7.5,"maxRate":8.67,"avgRate":8.09,"totalQty":25000,"totalBaseSpend":202200,"purchaseCount":9,"brands":[],"entries":[{"txnDate":"2026-09-30","unitRate":7.5,"quantity":3000,"baseAmount":22500,"partyName":"Dosapatruni Satyanarayana (Bricks)","brandGrade":null},{"txnDate":"2026-10-05","unitRate":7.5,"quantity":3000,"baseAmount":22500,"partyName":"Dosapatruni Satyanarayana (Bricks)","brandGrade":null},{"txnDate":"2026-11-07","unitRate":8.07,"quantity":3000,"baseAmount":24200,"partyName":"Satyanarayana Gundubilli (Daddy - for Bricks)","brandGrade":null},{"txnDate":"2026-11-18","unitRate":8,"quantity":3000,"baseAmount":24000,"partyName":"Palaparthi Papa Rao (Bricks)","brandGrade":null},{"txnDate":"2026-11-23","unitRate":8,"quantity":3000,"baseAmount":24000,"partyName":"Palaparthi Papa Rao (Bricks)","brandGrade":null},{"txnDate":"2026-12-01","unitRate":8,"quantity":1000,"baseAmount":8000,"partyName":"Palaparthi Papa Rao (Bricks)","brandGrade":null},{"txnDate":"2026-12-17","unitRate":8.33,"quantity":3000,"baseAmount":25000,"partyName":"Ch. Chandra Sekhar (Bricks)","brandGrade":null},{"txnDate":"2026-12-20","unitRate":8.67,"quantity":3000,"baseAmount":26000,"partyName":"Ch. Chandra Sekhar (Bricks)","brandGrade":null},{"txnDate":"2026-12-23","unitRate":8.67,"quantity":3000,"baseAmount":26000,"partyName":"Ch. Chandra Sekhar (Bricks)","brandGrade":null}]},{"key":"tmt steel 16mm::rod","materialName":"TMT Steel 16mm","unit":"Rod","latestRate":1400,"latestDate":"2026-12-23","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":1400,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":1400,"maxRate":1550,"avgRate":1476.86,"totalQty":121,"totalBaseSpend":178700,"purchaseCount":5,"brands":["Vizag Steel"],"entries":[{"txnDate":"2026-09-09","unitRate":1450,"quantity":24,"baseAmount":34800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-10-21","unitRate":1550,"quantity":4,"baseAmount":6200,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-11-03","unitRate":1550,"quantity":50,"baseAmount":77500,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-16","unitRate":1400,"quantity":32,"baseAmount":44800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-23","unitRate":1400,"quantity":11,"baseAmount":15400,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"}]},{"key":"cement::bag","materialName":"Cement","unit":"Bag","latestRate":260,"latestDate":"2026-12-23","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":310,"deltaAmount":-50,"deltaPct":-16.1,"direction":"down","minRate":260,"maxRate":335,"avgRate":305.76,"totalQty":538,"totalBaseSpend":164500,"purchaseCount":9,"brands":["Ultratech Super","Deccan Cement","Sagar Cement"],"entries":[{"txnDate":"2026-08-29","unitRate":315,"quantity":50,"baseAmount":15750,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-10-03","unitRate":330,"quantity":50,"baseAmount":16500,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Ultratech Super"},{"txnDate":"2026-10-03","unitRate":305.56,"quantity":18,"baseAmount":5500,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Deccan Cement"},{"txnDate":"2026-10-21","unitRate":335,"quantity":10,"baseAmount":3350,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Ultratech Super"},{"txnDate":"2026-11-13","unitRate":316,"quantity":150,"baseAmount":47400,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Ultratech Super"},{"txnDate":"2026-11-19","unitRate":265,"quantity":50,"baseAmount":13250,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Sagar Cement"},{"txnDate":"2026-11-26","unitRate":325,"quantity":10,"baseAmount":3250,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Ultratech Super"},{"txnDate":"2026-12-16","unitRate":310,"quantity":150,"baseAmount":46500,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Ultratech Super"},{"txnDate":"2026-12-23","unitRate":260,"quantity":50,"baseAmount":13000,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Sagar Cement"}]},{"key":"tmt steel 8mm::rod","materialName":"TMT Steel 8mm","unit":"Rod","latestRate":385,"latestDate":"2026-12-16","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":420,"deltaAmount":-35,"deltaPct":-8.3,"direction":"down","minRate":385,"maxRate":420,"avgRate":402.5,"totalQty":320,"totalBaseSpend":128800,"purchaseCount":2,"brands":["Vizag Steel"],"entries":[{"txnDate":"2026-11-03","unitRate":420,"quantity":160,"baseAmount":67200,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-16","unitRate":385,"quantity":160,"baseAmount":61600,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"}]},{"key":"pikka (20mm jelly)::tractor","materialName":"Pikka (20mm Jelly)","unit":"Tractor","latestRate":5300,"latestDate":"2026-12-22","latestPartyName":"Kannarao (Sand/Pikka)","previousRate":5300,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":4733.33,"maxRate":5300,"avgRate":5205.56,"totalQty":18,"totalBaseSpend":93700,"purchaseCount":7,"brands":[],"entries":[{"txnDate":"2026-08-29","unitRate":5300,"quantity":2,"baseAmount":10600,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-10-21","unitRate":4733.33,"quantity":3,"baseAmount":14200,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-10-30","unitRate":5300,"quantity":1,"baseAmount":5300,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-11-11","unitRate":5300,"quantity":5,"baseAmount":26500,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-11-18","unitRate":5300,"quantity":1,"baseAmount":5300,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-12-13","unitRate":5300,"quantity":5,"baseAmount":26500,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-12-22","unitRate":5300,"quantity":1,"baseAmount":5300,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null}]},{"key":"river sand::tractor","materialName":"River Sand","unit":"Tractor","latestRate":4000,"latestDate":"2026-12-22","latestPartyName":"Kannarao (Sand/Pikka)","previousRate":4000,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":4000,"maxRate":4000,"avgRate":4000,"totalQty":15,"totalBaseSpend":60000,"purchaseCount":7,"brands":[],"entries":[{"txnDate":"2026-10-21","unitRate":4000,"quantity":2,"baseAmount":8000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-11-11","unitRate":4000,"quantity":4,"baseAmount":16000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-11-18","unitRate":4000,"quantity":1,"baseAmount":4000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-11-25","unitRate":4000,"quantity":1,"baseAmount":4000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-12-01","unitRate":4000,"quantity":1,"baseAmount":4000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-12-15","unitRate":4000,"quantity":5,"baseAmount":20000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null},{"txnDate":"2026-12-22","unitRate":4000,"quantity":1,"baseAmount":4000,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null}]},{"key":"tmt steel 12mm::rod","materialName":"TMT Steel 12mm","unit":"Rod","latestRate":800,"latestDate":"2026-12-23","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":800,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":800,"maxRate":850,"avgRate":829.46,"totalQty":56,"totalBaseSpend":46450,"purchaseCount":5,"brands":["Vizag Steel"],"entries":[{"txnDate":"2026-09-09","unitRate":800,"quantity":10,"baseAmount":8000,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-10-21","unitRate":850,"quantity":3,"baseAmount":2550,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-11-03","unitRate":850,"quantity":30,"baseAmount":25500,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-16","unitRate":800,"quantity":12,"baseAmount":9600,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-23","unitRate":800,"quantity":1,"baseAmount":800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"}]},{"key":"tmt steel 8mm c::piece","materialName":"TMT Steel 8mm C","unit":"Piece","latestRate":90,"latestDate":"2026-12-23","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":90,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":90,"maxRate":90,"avgRate":90,"totalQty":240,"totalBaseSpend":21600,"purchaseCount":6,"brands":["Vizag Steel"],"entries":[{"txnDate":"2026-09-09","unitRate":90,"quantity":40,"baseAmount":3600,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-10-03","unitRate":90,"quantity":15,"baseAmount":1350,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-10-21","unitRate":90,"quantity":5,"baseAmount":450,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-11-03","unitRate":90,"quantity":100,"baseAmount":9000,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-16","unitRate":90,"quantity":60,"baseAmount":5400,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-12-23","unitRate":90,"quantity":20,"baseAmount":1800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"}]},{"key":"filling soil (matti)::tractor","materialName":"Filling Soil (Matti)","unit":"Tractor","latestRate":450,"latestDate":"2026-09-15","latestPartyName":"Satyanarayana Gundubilli (Daddy - Matti/JCB)","previousRate":null,"deltaAmount":null,"deltaPct":null,"direction":"first","minRate":450,"maxRate":450,"avgRate":450,"totalQty":40,"totalBaseSpend":18000,"purchaseCount":1,"brands":[],"entries":[{"txnDate":"2026-09-15","unitRate":450,"quantity":40,"baseAmount":18000,"partyName":"Satyanarayana Gundubilli (Daddy - Matti/JCB)","brandGrade":null}]},{"key":"tmt steel 10mm::rod","materialName":"TMT Steel 10mm","unit":"Rod","latestRate":600,"latestDate":"2026-10-21","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":580,"deltaAmount":20,"deltaPct":3.4,"direction":"up","minRate":540,"maxRate":600,"avgRate":549.63,"totalQty":27,"totalBaseSpend":14840,"purchaseCount":3,"brands":["Vizag Steel"],"entries":[{"txnDate":"2026-09-09","unitRate":540,"quantity":22,"baseAmount":11880,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":"Vizag Steel"},{"txnDate":"2026-10-03","unitRate":580,"quantity":2,"baseAmount":1160,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-10-21","unitRate":600,"quantity":3,"baseAmount":1800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null}]},{"key":"filling soil (matti)::trip","materialName":"Filling Soil (Matti)","unit":"Trip","latestRate":225,"latestDate":"2026-10-09","latestPartyName":"Kannarao (Sand/Pikka)","previousRate":null,"deltaAmount":null,"deltaPct":null,"direction":"first","minRate":225,"maxRate":225,"avgRate":225,"totalQty":50,"totalBaseSpend":11250,"purchaseCount":1,"brands":[],"entries":[{"txnDate":"2026-10-09","unitRate":225,"quantity":50,"baseAmount":11250,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null}]},{"key":"binding wire::kg","materialName":"Binding Wire","unit":"Kg","latestRate":78,"latestDate":"2026-11-03","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":80,"deltaAmount":-2,"deltaPct":-2.5,"direction":"down","minRate":78,"maxRate":80,"avgRate":78.57,"totalQty":35,"totalBaseSpend":2750,"purchaseCount":2,"brands":[],"entries":[{"txnDate":"2026-09-09","unitRate":80,"quantity":10,"baseAmount":800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-11-03","unitRate":78,"quantity":25,"baseAmount":1950,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null}]},{"key":"water tanker::trip","materialName":"Water Tanker","unit":"Trip","latestRate":1500,"latestDate":"2026-12-15","latestPartyName":"Kannarao (Sand/Pikka)","previousRate":null,"deltaAmount":null,"deltaPct":null,"direction":"first","minRate":1500,"maxRate":1500,"avgRate":1500,"totalQty":1,"totalBaseSpend":1500,"purchaseCount":1,"brands":[],"entries":[{"txnDate":"2026-12-15","unitRate":1500,"quantity":1,"baseAmount":1500,"partyName":"Kannarao (Sand/Pikka)","brandGrade":null}]},{"key":"binding / box item::box","materialName":"Binding / Box Item","unit":"Box","latestRate":100,"latestDate":"2026-12-16","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":100,"deltaAmount":0,"deltaPct":0,"direction":"same","minRate":100,"maxRate":100,"avgRate":100,"totalQty":14,"totalBaseSpend":1400,"purchaseCount":2,"brands":[],"entries":[{"txnDate":"2026-11-03","unitRate":100,"quantity":8,"baseAmount":800,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null},{"txnDate":"2026-12-16","unitRate":100,"quantity":6,"baseAmount":600,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null}]},{"key":"tmt steel 8mm c::rod","materialName":"TMT Steel 8mm C","unit":"Rod","latestRate":300,"latestDate":"2026-11-26","latestPartyName":"Srinivasarao Nunna (Cement & Steel)","previousRate":null,"deltaAmount":null,"deltaPct":null,"direction":"first","minRate":300,"maxRate":300,"avgRate":300,"totalQty":2,"totalBaseSpend":600,"purchaseCount":1,"brands":[],"entries":[{"txnDate":"2026-11-26","unitRate":300,"quantity":2,"baseAmount":600,"partyName":"Srinivasarao Nunna (Cement & Steel)","brandGrade":null}]}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("hw-data").textContent);
+    let activeTab = "overview";
+    let currencyMode = "exact";
+    let catViewMode = "stages";
+    let catStatusFilter = "all";
+    let peopleSearch = "";
+    let peopleRole = "";
+    let rateSearch = "";
+    let selectedRateKey = DATA.rates[0] ? DATA.rates[0].key : null;
+    let rateBrandFilter = "";
+
+    function trimDec(n, d) {
+      return n.toFixed(d).replace(/\.0+$/, "").replace(/(\.\d*[1-9])0+$/, "$1");
+    }
+    function fmtINR(v, forceExact) {
+      const safe = Number.isFinite(v) ? v : 0;
+      const neg = safe < 0;
+      const abs = Math.abs(safe);
+      const pfx = neg ? "-₹" : "₹";
+      if (forceExact || currencyMode === "exact") {
+        return pfx + Math.round(abs).toLocaleString("en-IN");
+      }
+      if (abs >= 10000000) return pfx + trimDec(abs / 10000000, 2) + "Cr";
+      if (abs >= 100000) return pfx + trimDec(abs / 100000, abs >= 1000000 ? 1 : 2) + "L";
+      if (abs >= 1000) return pfx + trimDec(abs / 1000, abs >= 100000 ? 0 : 1) + "K";
+      return pfx + Math.round(abs).toLocaleString("en-IN");
+    }
+    function esc(s) {
+      return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    document.getElementById("top-title").textContent = DATA.project.name;
+    document.getElementById("top-sub").textContent =
+      DATA.project.cityDistrict + (DATA.project.state ? ", " + DATA.project.state : "") + " · Read-Only Snapshot";
+    document.getElementById("footer-meta").textContent =
+      "Updated " + DATA.generatedAt + " · Generated from HomeWallet · Private balances, phone numbers & receipts excluded.";
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === activeTab));
+        document.getElementById("view-overview").classList.toggle("hidden", activeTab !== "overview");
+        document.getElementById("view-people").classList.toggle("hidden", activeTab !== "people");
+        document.getElementById("view-rates").classList.toggle("hidden", activeTab !== "rates");
+        render();
+      });
+    });
+
+    document.getElementById("btn-currency").addEventListener("click", () => {
+      currencyMode = currencyMode === "exact" ? "compact" : "exact";
+      document.getElementById("btn-currency").textContent = currencyMode === "exact" ? "₹ Exact" : "₹ Lakhs";
+      render();
+    });
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const curr = document.documentElement.getAttribute("data-theme") || "dark";
+      const next = curr === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      document.getElementById("btn-theme").textContent = next === "dark" ? "Daylight" : "Dark";
+    });
+
+    function buildBarChartSVG(series) {
+      if (!series.length) return "<p style='color:var(--muted);font-size:12px;'>No monthly data.</p>";
+      const w = 520, h = 210, padL = 56, padR = 14, padT = 16, padB = 30;
+      const maxVal = Math.max(...series.map(s => s.monthly), 1);
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const barW = Math.min(44, (plotW / series.length) * 0.58);
+      const step = plotW / series.length;
+      let bars = "", labels = "", grid = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        const val = maxVal * (1 - i / 3);
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-dasharray="3 3"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--text-2)">' + esc(fmtINR(val, false)) + '</text>';
+      }
+      series.forEach((s, idx) => {
+        const bh = Math.max(2, (s.monthly / maxVal) * plotH);
+        const x = padL + idx * step + (step - barW) / 2;
+        const y = padT + plotH - bh;
+        bars += '<rect x="' + x + '" y="' + y + '" width="' + barW + '" height="' + bh + '" rx="5" fill="var(--accent)"><title>' + esc(s.label + ": " + fmtINR(s.monthly, true)) + '</title></rect>';
+        bars += '<text x="' + (x + barW / 2) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="9" font-weight="700" fill="var(--text-2)">' + esc(fmtINR(s.monthly, false)) + '</text>';
+        labels += '<text x="' + (x + barW / 2) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="10" fill="var(--text-2)">' + esc(s.label) + '</text>';
+      });
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;">' + grid + bars + labels + '</svg>';
+    }
+
+    function buildLineChartSVG(points, yKey, labelFn, refY) {
+      if (!points.length) return "<p style='color:var(--muted);font-size:12px;'>No trend data.</p>";
+      const w = 520, h = 210, padL = 62, padR = 20, padT = 18, padB = 30;
+      const vals = points.map(p => p[yKey]);
+      if (refY) vals.push(refY);
+      const minV = Math.min(...vals);
+      const maxV = Math.max(...vals);
+      const lo = minV === maxV ? Math.max(0, minV * 0.85) : Math.max(0, minV - (maxV - minV) * 0.12);
+      const hi = minV === maxV ? maxV * 1.15 : maxV + (maxV - minV) * 0.12;
+      const span = Math.max(1, hi - lo);
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      let grid = "";
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        const val = hi - (span * i) / 3;
+        grid += '<line x1="' + padL + '" y1="' + y + '" x2="' + (w - padR) + '" y2="' + y + '" stroke="var(--border)" stroke-dasharray="3 3"/>';
+        grid += '<text x="' + (padL - 8) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="var(--text-2)">' + esc(fmtINR(val, yKey === "unitRate")) + '</text>';
+      }
+      let refLine = "";
+      if (refY) {
+        const ry = padT + plotH - ((refY - lo) / span) * plotH;
+        refLine = '<line x1="' + padL + '" y1="' + ry + '" x2="' + (w - padR) + '" y2="' + ry + '" stroke="var(--danger)" stroke-dasharray="5 4"/>' +
+          '<text x="' + (w - padR) + '" y="' + (ry - 5) + '" text-anchor="end" font-size="10" font-weight="700" fill="var(--danger)">Budget ' + esc(fmtINR(refY, false)) + '</text>';
+      }
+      const coords = points.map((p, idx) => {
+        const x = points.length === 1 ? padL + plotW / 2 : padL + (idx / (points.length - 1)) * plotW;
+        const y = padT + plotH - ((p[yKey] - lo) / span) * plotH;
+        return { x, y, p };
+      });
+      const poly = coords.map(c => c.x + "," + c.y).join(" ");
+      let dots = "", xlabels = "";
+      coords.forEach((c, idx) => {
+        const tip = labelFn(c.p);
+        dots += '<circle cx="' + c.x + '" cy="' + c.y + '" r="4.5" fill="var(--teal)" stroke="var(--bg)" stroke-width="2"><title>' + esc(tip) + '</title></circle>';
+        if (points.length <= 7 || idx === 0 || idx === points.length - 1 || idx % Math.ceil(points.length / 5) === 0) {
+          xlabels += '<text x="' + c.x + '" y="' + (h - 8) + '" text-anchor="middle" font-size="10" fill="var(--text-2)">' + esc(c.p.label || c.p.txnDate.slice(5)) + '</text>';
+        }
+      });
+      const path = coords.length > 1 ? '<polyline fill="none" stroke="var(--teal)" stroke-width="2.5" points="' + poly + '"/>' : "";
+      return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;">' + grid + refLine + path + dots + xlabels + '</svg>';
+    }
+
+    function renderOverview() {
+      const p = DATA.project;
+      const cats = DATA.categories.filter((c) => {
+        if (catStatusFilter === "all") return c.spent > 0 || (c.budget && c.budget > 0);
+        return c.status === catStatusFilter;
+      });
+      const sortedCats = catViewMode === "highest" ? [...cats].sort((a,b) => b.spent - a.spent) : cats;
+
+      let kpiHtml = "";
+      if (p.totalBudget) {
+        const over = p.remaining < 0;
+        kpiHtml =
+          '<div class="kpi-grid">' +
+            '<div class="card kpi-wide">' +
+              '<div class="row-between"><div><div class="micro">Target House Budget</div><div class="big-num tabular">' + fmtINR(p.totalBudget) + '</div></div>' +
+              '<span class="pill ' + (p.pctUsed > 100 ? "pill-danger" : "pill-accent") + ' tabular">' + p.pctUsed + '% used</span></div>' +
+              '<div class="bar-track" style="margin-top:12px;"><div class="bar-fill" style="width:' + Math.min(100, Math.max(0, p.pctUsed)) + '%;background:' + (p.pctUsed > 100 ? "var(--danger)" : "var(--accent)") + ';"></div></div>' +
+              '<div style="margin-top:8px;font-size:12px;color:var(--text-2);">' + p.txnCount + ' construction bills tracked</div>' +
+            '</div>' +
+            '<div class="card"><div class="micro">Net Spent</div><div class="big-num tabular" style="color:var(--accent);">' + fmtINR(p.netSpent) + '</div><div style="margin-top:6px;font-size:12px;color:var(--text-2);">Across ' + DATA.people.length + ' payees</div></div>' +
+            '<div class="card"><div class="micro">' + (over ? "Over Budget By" : "Remaining") + '</div><div class="big-num tabular" style="color:' + (over ? "var(--danger)" : "var(--teal)") + ';">' + fmtINR(Math.abs(p.remaining)) + '</div><div style="margin-top:6px;font-size:12px;color:var(--text-2);">' + (p.costPerSqft ? "₹" + p.costPerSqft.toLocaleString("en-IN") + "/sq.ft so far" : "Budget remaining") + '</div></div>' +
+          '</div>';
+      } else {
+        kpiHtml =
+          '<div class="kpi-grid">' +
+            '<div class="card kpi-wide"><div class="micro">Total Net Spent</div><div class="big-num tabular" style="color:var(--accent);">' + fmtINR(p.netSpent) + '</div><div style="margin-top:6px;font-size:12px;color:var(--text-2);">' + p.txnCount + ' bills tracked</div></div>' +
+            '<div class="card"><div class="micro">Active Payees</div><div class="big-num tabular">' + DATA.people.length + '</div></div>' +
+            '<div class="card"><div class="micro">Tracked Materials</div><div class="big-num tabular">' + DATA.rates.length + '</div></div>' +
+          '</div>';
+      }
+
+      function renderCatCard(c) {
+        const barCol = c.isOverBudget ? "var(--danger)" : c.isCompleted ? "var(--teal)" : c.accentColor;
+        const pctWidth = Math.min(100, Math.max(0, c.pct !== null ? c.pct : c.shareOfTotal));
+        return '<div class="card" style="' + (c.isOverBudget ? "border-color:rgba(244,63,94,0.45);" : "") + '">' +
+          '<div class="row-between"><div><div style="font-weight:700;font-size:14px;">' + esc(c.name) + '</div>' +
+          '<div style="font-size:11px;color:var(--muted);margin-top:2px;">' + (c.budget ? "Budget " + fmtINR(c.budget) : c.shareOfTotal + "% of spend") + ' · ' + c.txnCount + ' entries</div></div>' +
+          '<span style="width:10px;height:10px;border-radius:999px;background:' + esc(c.accentColor) + ';"></span></div>' +
+          '<div class="row-between" style="margin-top:14px;">' +
+            '<div><div class="micro">Spent</div><div class="tabular" style="font-size:16px;font-weight:800;">' + fmtINR(c.spent) + '</div></div>' +
+            (c.budget !== null ? '<div style="text-align:right;"><div class="micro" style="color:' + (c.isOverBudget ? "var(--danger)" : "var(--muted)") + ';">' + (c.isOverBudget ? "Over By" : "Left") + '</div><div class="tabular" style="font-size:14px;font-weight:800;color:' + (c.isOverBudget ? "var(--danger)" : "var(--teal)") + ';">' + fmtINR(Math.abs(c.left)) + '</div></div>' : '<span class="pill" style="background:var(--subtle);color:var(--text-2);">' + c.shareOfTotal + '%</span>') +
+          '</div>' +
+          '<div style="display:flex;align-items:center;gap:8px;margin-top:10px;"><div class="bar-track" style="flex:1;"><div class="bar-fill" style="width:' + pctWidth + '%;background:' + barCol + ';"></div></div>' +
+          (c.pct !== null ? '<span class="tabular" style="font-size:11px;font-weight:700;color:var(--text-2);">' + c.pct + '%</span>' : '') + '</div>' +
+        '</div>';
+      }
+
+      let catBody = "";
+      if (catViewMode === "stages") {
+        DATA.stages.forEach((st) => {
+          const items = sortedCats.filter((c) => c.stageGroup === st);
+          if (!items.length) return;
+          const stSpent = items.reduce((s, c) => s + c.spent, 0);
+          catBody += '<div style="margin-top:16px;"><div class="row-between" style="margin-bottom:8px;"><div class="micro" style="color:var(--accent);">' + esc(st) + '</div><div class="tabular" style="font-size:12px;font-weight:700;color:var(--text-2);">' + fmtINR(stSpent) + '</div></div>' +
+            '<div class="grid-3">' + items.map(renderCatCard).join("") + '</div></div>';
+        });
+      } else {
+        catBody = '<div class="grid-3" style="margin-top:12px;">' + sortedCats.map(renderCatCard).join("") + '</div>';
+      }
+
+      const modeHtml = DATA.modeSeries.map(m =>
+        '<div class="row-between" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);"><span>' + esc(m.name) + '</span><strong class="tabular">' + fmtINR(m.value) + '</strong></div>'
+      ).join("");
+      const payerHtml = DATA.payerSeries.map(m =>
+        '<div class="row-between" style="font-size:13px;padding:6px 0;border-bottom:1px solid var(--border);"><span>' + esc(m.name) + '</span><strong class="tabular">' + fmtINR(m.value) + '</strong></div>'
+      ).join("");
+
+      document.getElementById("view-overview").innerHTML =
+        '<section class="card hero">' +
+          '<div class="row-between"><div>' +
+            '<span class="pill pill-accent">House Construction Snapshot</span>' +
+            '<h1 style="margin:8px 0 4px;font-size:26px;font-weight:800;">' + esc(p.name) + '</h1>' +
+            '<div style="font-size:13px;color:var(--text-2);">' + esc(p.cityDistrict + (p.state ? ", " + p.state : "")) + (p.subtitle ? " · " + esc(p.subtitle) : "") + '</div>' +
+          '</div>' +
+          (p.builtUpSqft ? '<div class="card-elev"><div class="micro">Built-up Area</div><div class="tabular" style="font-weight:800;font-size:14px;">' + p.builtUpSqft.toLocaleString("en-IN") + ' sq.ft' + (p.costPerSqft ? ' · ₹' + p.costPerSqft.toLocaleString("en-IN") + '/sq.ft' : '') + '</div></div>' : '') +
+          '</div>' +
+        '</section>' +
+        kpiHtml +
+        '<section class="grid-2 section-gap">' +
+          '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:4px;">Monthly Cashflow</div><div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">Net spend per month</div>' + buildBarChartSVG(DATA.monthlySeries) + '</div>' +
+          '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:4px;">Cumulative Burn</div><div style="font-size:12px;color:var(--text-2);margin-bottom:10px;">Total trajectory over time</div>' + buildLineChartSVG(DATA.monthlySeries, "cumulative", (pt) => pt.label + ": " + fmtINR(pt.cumulative, true), p.totalBudget) + '</div>' +
+        '</section>' +
+        '<section class="section-gap">' +
+          '<div class="row-between"><div><div style="font-weight:800;font-size:17px;">Stage & Category Breakdown</div><div style="font-size:12px;color:var(--text-2);">Exact rupees spent across construction stages</div></div>' +
+            '<div class="controls">' +
+              '<button class="btn ' + (catViewMode === "stages" ? "active" : "") + '" onclick="catViewMode='stages';renderOverview()">By Stage</button>' +
+              '<button class="btn ' + (catViewMode === "highest" ? "active" : "") + '" onclick="catViewMode='highest';renderOverview()">Highest Spend</button>' +
+            '</div>' +
+          '</div>' +
+          catBody +
+        '</section>' +
+        '<section class="grid-2 section-gap">' +
+          '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">Payment Channels</div>' + modeHtml + '</div>' +
+          '<div class="card"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">Funded By</div>' + payerHtml + '</div>' +
+        '</section>';
+    }
+
+    function renderPeople() {
+      const roles = Array.from(new Set(DATA.people.map(p => p.tradeRole))).sort();
+      const q = peopleSearch.trim().toLowerCase();
+      const filtered = DATA.people.filter(p => {
+        if (peopleRole && p.tradeRole !== peopleRole) return false;
+        if (q && !(p.name.toLowerCase().includes(q) || p.tradeRole.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const sumFiltered = filtered.reduce((s, p) => s + p.netPaid, 0);
+
+      const cards = filtered.map(p => {
+        const rows = p.history.map(h =>
+          '<tr><td class="tabular">' + esc(h.txnDate) + '</td><td>' + esc(h.category) + (h.itemSummary ? '<div style="font-size:10px;color:var(--text-2);">' + esc(h.itemSummary) + '</div>' : '') + '</td><td>' + esc(h.paymentMode) + '</td><td class="tabular" style="text-align:right;font-weight:700;">' + fmtINR(h.amount) + '</td></tr>'
+        ).join("");
+        return '<div class="card">' +
+          '<div class="row-between"><div><div style="font-weight:700;font-size:15px;">' + esc(p.name) + '</div><div style="font-size:12px;color:var(--text-2);">' + esc(p.tradeRole) + '</div></div>' +
+          '<div style="text-align:right;"><div class="micro">Total Paid</div><div class="tabular" style="font-size:17px;font-weight:800;color:var(--accent);">' + fmtINR(p.netPaid) + '</div></div></div>' +
+          '<div class="row-between" style="margin-top:10px;font-size:11px;color:var(--muted);"><span>' + p.txnCount + ' payments</span><span class="tabular">Last: ' + esc(p.lastPaidDate || "—") + '</span></div>' +
+          '<details style="margin-top:10px;border-top:1px solid var(--border);padding-top:8px;"><summary style="font-size:11px;font-weight:700;color:var(--teal);">View ' + p.history.length + ' payment dates ▾</summary>' +
+          '<div style="margin-top:8px;overflow-x:auto;"><table><thead><tr><th>Date</th><th>Category</th><th>Mode</th><th style="text-align:right;">Amount</th></tr></thead><tbody>' + rows + '</tbody></table></div></details>' +
+        '</div>';
+      }).join("");
+
+      document.getElementById("view-people").innerHTML =
+        '<div class="row-between" style="margin-bottom:14px;"><div><h1 style="margin:0;font-size:22px;font-weight:800;">People & Vendors Khata (' + filtered.length + ')</h1>' +
+        '<div style="font-size:12px;color:var(--text-2);">Total paid to each contractor & material supplier (phone numbers stripped)</div></div>' +
+        '<div class="pill pill-accent tabular">Showing ' + fmtINR(sumFiltered) + '</div></div>' +
+        '<div class="card" style="margin-bottom:14px;"><div class="grid-2">' +
+          '<input class="input" id="inp-psearch" placeholder="Search vendor or contractor..." value="' + esc(peopleSearch) + '" />' +
+          '<select class="input" id="sel-prole"><option value="">All Trades / Roles</option>' + roles.map(r => '<option value="' + esc(r) + '" ' + (r === peopleRole ? "selected" : "") + '>' + esc(r) + '</option>').join("") + '</select>' +
+        '</div></div>' +
+        '<div class="grid-3">' + cards + '</div>';
+
+      document.getElementById("inp-psearch").addEventListener("input", (e) => { peopleSearch = e.target.value; renderPeople(); });
+      document.getElementById("sel-prole").addEventListener("change", (e) => { peopleRole = e.target.value; renderPeople(); });
+    }
+
+    function renderRates() {
+      const q = rateSearch.trim().toLowerCase();
+      const filtered = DATA.rates.filter(g => !q || g.materialName.toLowerCase().includes(q) || g.unit.toLowerCase().includes(q) || g.brands.some(b => b.toLowerCase().includes(q)));
+      const active = filtered.find(g => g.key === selectedRateKey) || filtered[0] || null;
+      if (active) selectedRateKey = active.key;
+
+      const listHtml = filtered.map(g => {
+        const badge = g.direction === "up" && g.deltaPct !== null
+          ? '<span class="pill pill-danger">▲ +' + g.deltaPct + '%</span>'
+          : g.direction === "down" && g.deltaPct !== null
+          ? '<span class="pill pill-teal">▼ ' + g.deltaPct + '%</span>'
+          : '<span style="font-size:10px;color:var(--muted);">Baseline</span>';
+        return '<button class="card rate-card ' + (active && active.key === g.key ? "selected" : "") + '" data-rkey="' + esc(g.key) + '">' +
+          '<div class="row-between"><div><div style="font-weight:700;font-size:14px;">' + esc(g.materialName) + '</div>' +
+          '<div style="font-size:11px;color:var(--text-2);">per <strong>' + esc(g.unit) + '</strong> · ' + g.purchaseCount + ' loads (' + g.totalQty.toLocaleString("en-IN") + ')</div></div>' +
+          '<div style="text-align:right;"><div class="tabular" style="font-size:16px;font-weight:800;">' + fmtINR(g.latestRate, true) + '</div>' + badge + '</div></div>' +
+          '<div class="row-between" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);">' +
+          '<span class="tabular">Min ' + fmtINR(g.minRate, true) + ' · Avg ' + fmtINR(g.avgRate, true) + ' · Max ' + fmtINR(g.maxRate, true) + '</span>' +
+          '<span class="tabular">' + esc(g.latestDate) + '</span></div>' +
+        '</button>';
+      }).join("");
+
+      let detailHtml = "<div class='card'>Select a material to inspect its price trend.</div>";
+      if (active) {
+        const entries = rateBrandFilter ? active.entries.filter(e => e.brandGrade === rateBrandFilter) : active.entries;
+        const logRows = [...entries].reverse().map(e =>
+          '<tr><td class="tabular">' + esc(e.txnDate) + '</td><td>' + esc(e.partyName) + '</td><td>' + esc(e.brandGrade || "—") + '</td><td class="tabular">' + e.quantity + ' ' + esc(active.unit) + '</td><td class="tabular" style="text-align:right;font-weight:800;">' + fmtINR(e.unitRate, true) + '/' + esc(active.unit) + '</td></tr>'
+        ).join("");
+        detailHtml =
+          '<div class="card">' +
+            '<div class="row-between" style="margin-bottom:10px;"><div><span class="pill pill-accent">Per ' + esc(active.unit) + '</span>' +
+            '<h2 style="margin:6px 0 2px;font-size:18px;font-weight:800;">' + esc(active.materialName) + ' — Rate History</h2>' +
+            '<div style="font-size:12px;color:var(--text-2);">Latest: <strong class="tabular">' + fmtINR(active.latestRate, true) + '/' + esc(active.unit) + '</strong> (' + esc(active.latestDate) + ' · ' + esc(active.latestPartyName) + ')</div></div>' +
+            (active.brands.length > 1 ? '<select class="input" id="sel-rbrand" style="width:auto;"><option value="">All Brands</option>' + active.brands.map(b => '<option value="' + esc(b) + '" ' + (b === rateBrandFilter ? "selected" : "") + '>' + esc(b) + '</option>').join("") + '</select>' : '') +
+            '</div>' +
+            buildLineChartSVG(entries, "unitRate", (pt) => pt.txnDate + ": " + fmtINR(pt.unitRate, true) + "/" + active.unit + " (" + pt.partyName + (pt.brandGrade ? ", " + pt.brandGrade : "") + ")") +
+          '</div>' +
+          '<div class="card" style="margin-top:14px;"><div style="font-weight:700;font-size:14px;margin-bottom:8px;">Date-Wise Purchase Log</div>' +
+            '<div style="overflow-x:auto;"><table><thead><tr><th>Date</th><th>Supplier</th><th>Brand</th><th>Qty</th><th style="text-align:right;">Rate</th></tr></thead><tbody>' + logRows + '</tbody></table></div>' +
+          '</div>';
+      }
+
+      document.getElementById("view-rates").innerHTML =
+        '<div class="row-between" style="margin-bottom:14px;"><div><h1 style="margin:0;font-size:22px;font-weight:800;">Material Rate Watch (' + DATA.rates.length + ')</h1>' +
+        '<div style="font-size:12px;color:var(--text-2);">Exact unit prices paid across construction dates (strictly grouped by Material + Unit)</div></div></div>' +
+        '<div class="card" style="margin-bottom:14px;"><input class="input" id="inp-rsearch" placeholder="Search Bricks, Cement, TMT Steel, Sand, Pikka..." value="' + esc(rateSearch) + '" /></div>' +
+        '<div class="rates-layout"><div style="display:flex;flex-direction:column;gap:10px;">' + listHtml + '</div><div>' + detailHtml + '</div></div>';
+
+      document.getElementById("inp-rsearch").addEventListener("input", (e) => { rateSearch = e.target.value; renderRates(); });
+      document.querySelectorAll("[data-rkey]").forEach((el) => {
+        el.addEventListener("click", () => { selectedRateKey = el.dataset.rkey; rateBrandFilter = ""; renderRates(); });
+      });
+      const brandSel = document.getElementById("sel-rbrand");
+      if (brandSel) brandSel.addEventListener("change", (e) => { rateBrandFilter = e.target.value; renderRates(); });
+    }
+
+    function render() {
+      if (activeTab === "overview") renderOverview();
+      else if (activeTab === "people") renderPeople();
+      else renderRates();
+    }
+    render();
+  </script>
+</body>
+</html>
